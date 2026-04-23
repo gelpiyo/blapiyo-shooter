@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>ブラぴよの本気シューティング ー遊びじゃねえピヨー</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div id="game-container">
+        <!-- HUD / Cockpit Area -->
+        <div id="hud-area">
+            <div class="hud-top">
+                <div class="hud-section">
+                    <div class="hud-label">[ SYS.AP ]</div>
+                    <div class="hud-life" id="life-container"></div>
+                </div>
+                <div class="hud-section">
+                    <div class="hud-label">[ SCORE ]</div>
+                    <div class="hud-score"><span id="score-display">00000000</span></div>
+                </div>
+                <div class="hud-section">
+                    <div class="hud-label">[ ARM.UNIT ]</div>
+                    <div class="hud-items" id="items-container">
+                        <div class="hud-item" data-item="dokan">
+                            <img src="assets/ドカンぴよ.png" alt="Dokan">
+                            <span class="item-count" id="count-dokan">1</span>
+                        </div>
+                        <div class="hud-item" data-item="proto">
+                            <img src="assets/プロトぴよ.png" alt="Proto">
+                            <span class="item-count" id="count-proto">1</span>
+                        </div>
+                        <div class="hud-item" data-item="gold">
+                            <img src="assets/ゴールドぴよ.png" alt="Gold">
+                            <span class="item-count" id="count-gold">1</span>
+                        </div>
+                        <div class="hud-item" data-item="hato">
+                            <img src="assets/ハトぴよ.png" alt="Hato">
+                            <span class="item-count" id="count-hato">1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hud-dialog" id="dialog-box">
+                <div class="dialog-text" id="dialog-text">SYSTEM ONLINE...</div>
+            </div>
+        </div>
+
+        <!-- Gameplay Area -->
+        <div id="play-area">
+            <canvas id="game-canvas"></canvas>
+            
+            <!-- Start / Restart UI -->
+            <div id="start-screen" class="overlay-screen">
+                <h1>ブラぴよ<br>本気シューティング</h1>
+                <p>ー遊びじゃねえピヨー</p>
+                <button id="start-btn">GAME START</button>
+            </div>
+            
+            <div id="game-over-screen" class="overlay-screen" style="display:none;">
+                <h1>GAME OVER</h1>
+                <p>Score: <span id="final-score"></span></p>
+                <button id="restart-btn">RETRY</button>
+            </div>
+            
+            <div id="clear-screen" class="overlay-screen" style="display:none;">
+                <h1>STAGE CLEAR!</h1>
+                <p>Score: <span id="clear-score"></span></p>
+                <button id="next-btn">PLAY AGAIN</button>
+            </div>
+            
+            <!-- Cut-in Animation Container -->
+            <div id="cutin-container">
+                <div class="cutin-bg"></div>
+                <img class="cutin-img" id="cutin-img" src="assets/ブラぴよ.png" alt="Cut-in">
+                <div class="cutin-text" id="cutin-text">いくぜっ！！</div>
+            </div>
+            
+            <!-- Item Button (overlay on play area, usually activated by tapping the item slot but we can just make the whole HUD item area clickable) -->
+        </div>
+    </div>
+
+    <!-- Assets Preload -->
+    <div id="assets-preload" style="display:none;">
+        <img id="img-player" src="assets/ブラぴよ.png">
+        <img id="img-boss" src="assets/メカぴよ_ボス.png">
+        <img id="img-enemy-drone" src="assets/ac_enemy_drone.png">
+        <img id="img-enemy-weaver" src="assets/ac_enemy_weaver.png">
+        <img id="img-enemy-heavy" src="assets/ac_enemy_heavy.png">
+        <img id="img-item-dokan" src="assets/ドカンぴよ.png" alt="Dokan">
+        <img id="img-item-proto" src="assets/プロトぴよ.png" alt="Proto">
+        <img id="img-item-gold" src="assets/ゴールドぴよ.png" alt="Gold">
+        <img id="img-item-hato" src="assets/ハトぴよ.png" alt="Hato">
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="ui.js"></script>
+    <script src="item.js"></script>
+    <script src="player.js"></script>
+    <script src="enemy.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
